@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Detector de Movimentos para Desenho</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div id="app">
+
+    <div id="splash" class="screen">
+      <div class="splash-card">
+        <h1>Detector de Movimentos para Desenho</h1>
+        <p>Use seu dedo indicador para desenhar.</p>
+        <button id="startBtn">Iniciar</button>
+        <p id="statusMsg" style="margin-top:10px; font-size:14px; opacity:0.7;"></p>
+      </div>
+    </div>
+
+    <div id="main" class="hidden">
+      <div id="leftPane">
+
+        <div class="toolbar">
+          <label>Cor:<input type="color" id="colorPicker" value="#000000"></label>
+          <label>Espessura:<input type="range" id="sizePicker" min="2" max="20" value="4"></label>
+          <button id="eraserBtn">Borracha</button>
+          <button id="saveBtn">Salvar PNG</button>
+          <button id="themeBtn">Tema</button>
+        </div>
+
+        <canvas id="drawCanvas"></canvas>
+
+        <div class="controls">
+          <button id="clearBtn">Limpar</button>
+          <label><input type="checkbox" id="showPerimeter" checked> Mostrar perímetro</label>
+        </div>
+
+      </div>
+
+      <div id="rightPane">
+        <div id="cameraWrapper">
+          <video id="video" autoplay playsinline></video>
+          <canvas id="camOverlay"></canvas>
+        </div>
+
+        <div id="logArea">
+          <h3>Log</h3>
+          <div id="logList"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- MediaPipe Hands – NOVO CAMINHO FUNCIONAL -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils"></script>
+
+  <script src="app.js"></script>
+</body>
+</html>

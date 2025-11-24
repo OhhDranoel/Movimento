@@ -1,0 +1,145 @@
+:root{
+  --bg1:#eef3ff;
+  --bg2:#dfe7fb;
+  --card:#ffffff;
+  --accent:#4c7df3;
+  --text:#111;
+  --border:#e5e7eb;
+}
+
+/* Tema escuro */
+.dark{
+  --bg1:#1f1f1f;
+  --bg2:#2a2a2a;
+  --card:#2e2e2e;
+  --accent:#4c7df3;
+  --text:#ddd;
+  --border:#444;
+}
+
+body{
+  margin:0;
+  font-family:Inter,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+  background:linear-gradient(135deg,var(--bg1),var(--bg2));
+  height:100%;
+  color:var(--text);
+}
+
+.screen{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  height:100vh;
+}
+
+.splash-card{
+  background:var(--card);
+  padding:40px;
+  width:420px;
+  border-radius:18px;
+  box-shadow:0 12px 40px rgba(0,0,0,0.12);
+  text-align:center;
+}
+
+button{
+  background:var(--accent);
+  color:white;
+  border:none;
+  padding:12px 22px;
+  border-radius:12px;
+  font-weight:600;
+  cursor:pointer;
+  transition:0.2s;
+}
+button:hover{
+  transform:translateY(-2px);
+  background:#3a6de0;
+}
+
+.hidden{display:none}
+
+#main{
+  display:flex;
+  height:100vh;
+  width:100%;
+}
+
+#leftPane{
+  flex:1;
+  padding:20px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+.toolbar{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  background:var(--card);
+  padding:10px;
+  border-radius:14px;
+  border:1px solid var(--border);
+}
+
+#drawCanvas{
+  width:100%;
+  height:calc(100vh - 180px);
+  background:white;
+  border-radius:18px;
+  border:1px solid var(--border);
+  box-shadow:inset 0 0 12px rgba(0,0,0,0.05);
+}
+
+#rightPane{
+  width:420px;
+  padding:18px;
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+}
+
+#cameraWrapper{
+  position:relative;
+  width:100%;
+  height:350px;
+  border-radius:18px;
+  overflow:hidden;
+  background:black;
+  box-shadow:0 6px 12px rgba(0,0,0,0.15);
+  flex-shrink:0;
+}
+
+#video{
+  position:absolute;
+  left:0;
+  top:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transform:scaleX(-1);
+}
+
+#camOverlay{
+  position:absolute;
+  left:0;
+  top:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+}
+
+#logArea{
+  background:var(--card);
+  padding:12px;
+  border-radius:18px;
+  border:1px solid var(--border);
+}
+
+#logList{
+  height:200px;
+  overflow-y:auto;
+  font-family:monospace;
+  font-size:13px;
+}
+
